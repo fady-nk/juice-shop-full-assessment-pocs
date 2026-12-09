@@ -1,28 +1,39 @@
 # OWASP Juice Shop — Full Assessment POC Portfolio
 
-This repository expands the uploaded *Web Application Penetration Testing Report (OWASP Juice Shop)* (DEPI, issued 14 May 2025) into individual finding records.
+This repository organizes the DEPI team's *Web Application Penetration Testing Report (OWASP Juice Shop)* (14 May 2025) into individual finding records and a safe workflow for independent reproduction in a local lab.
 
 ## Coverage
 
-- **61 individually enumerated findings** from the report's table of contents.
-- **20 top-level technical categories** (sections 3–20, including SQL Injection through NoSQL).
-- The report's executive summary states **62 issues**, while the visible table of contents enumerates **61 finding IDs**. This discrepancy is preserved rather than inventing a 62nd finding. Review the original report's findings overview and body to reconcile it before publication.
+- **61 individually enumerated finding IDs** appear in the report's table of contents.
+- The executive summary states **62 issues**. The visible table of contents lists 61 IDs; this discrepancy is intentionally preserved rather than inventing a missing finding.
+- The records cover the report's technical categories, from SQL Injection and XSS through SSRF and NoSQL.
 
-Each finding file contains the source-assigned title, source risk, page range, extracted source text, safe local-lab workflow, expected behavior, impact assessment prompts, remediation/retest guidance, and evidence checklist.
+See [FINDINGS-INDEX.md](FINDINGS-INDEX.md) and the individual files under [findings/](findings/).
 
-## Important status distinction
+## Evidence status
 
-The source report says the assessment team marked the listed findings as passed during its 2025 engagement. That is **historical source evidence**. It does not mean that these POCs have been re-run by you in the current lab or that they are confirmed against the current Juice Shop release. Every entry is initially marked **not yet independently reproduced**.
+The finding descriptions are derived from the **2025 source report**. Historical report evidence is not proof that a finding has been independently reproduced in your current lab or against the current Juice Shop version.
 
-## Quick start
+Use these status labels consistently:
 
-Run the intentionally vulnerable application locally:
+- **Documented in source report** — described in the original report.
+- **Reproduced in local lab** — independently repeated, with your own evidence saved.
+- **Remediated and retested** — a fix was applied and the test repeated.
+- **Not reproduced / version-dependent** — not confirmed in the tested environment.
+
+Do not mark a finding as independently verified until you have recorded the environment, steps, observed result, and your own evidence.
+
+## Quick start — local lab only
+
+Run OWASP Juice Shop bound to the loopback interface:
 
 ```bash
-docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+docker run --rm --name juice-shop-poc \
+  -p 127.0.0.1:3000:3000 \
+  bkimminich/juice-shop
 ```
 
-Open `http://127.0.0.1:3000`. Keep the container local; do not expose it publicly.
+Open `http://127.0.0.1:3000`. Stop the container with `Ctrl+C`. Do not expose this intentionally vulnerable application to a public network.
 
 ## Repository structure
 
@@ -31,26 +42,32 @@ Open `http://127.0.0.1:3000`. Keep the container local; do not expose it publicl
 ├── README.md
 ├── SOURCE-AND-METHODOLOGY.md
 ├── FINDINGS-INDEX.md
-├── findings/                 # one Markdown record per finding ID
-├── evidence/                 # add redacted screenshots/logs per finding
+├── findings/       # individual source-grounded finding records
+├── evidence/       # your own redacted reproduction and retest artifacts
 └── LICENSE
 ```
 
-## Evidence naming convention
+## Suggested evidence structure
 
-Use `evidence/<finding-id>/` and name files clearly, e.g.:
-- `baseline-request.txt`
-- `test-request-redacted.txt`
-- `response-redacted.txt`
-- `browser-proof.png`
-- `retest.md`
+Create a folder for each finding under `evidence/<finding-id>/`, for example:
 
-Never commit passwords, bearer tokens, cookies, real emails, customer records, or private keys.
+```text
+environment.md
+baseline-request.txt
+test-request-redacted.txt
+response-redacted.txt
+browser-proof.png
+retest.md
+```
 
-## Attribution
+Use synthetic accounts and data. Never commit passwords, bearer tokens, session cookies, private keys, real user records, or unredacted personal information.
 
-The source report lists Hamza Ibrahim Kamal, Kyrillos Nabil Sedqi, Fady Nagy Kadry, Mohamed Ashraf Fathy, Ahmed Hany Sayed, and Mohamed Abdellatef Refay as contributors and identifies the Digital Egypt Pioneers Initiative (DEPI). Preserve the original team attribution when publishing adapted content. This repository is a companion study artifact, not a replacement for the original report.
+## Source and attribution
 
-## Safe testing
+The source is the DEPI team's *Web Application Penetration Testing Report (OWASP Juice Shop)*, dated 14 May 2025. The report describes a black-box assessment of a locally hosted Juice Shop and references the OWASP Testing Guide and OWASP Top 10. See [SOURCE-AND-METHODOLOGY.md](SOURCE-AND-METHODOLOGY.md) for source and methodology notes.
 
-Only test systems you own or have explicit permission to assess. These documents are intended for controlled Juice Shop exercises. For sensitive categories (credential attacks, data exposure, SSRF, file disclosure, account takeover, and privilege escalation), use synthetic data and minimal validation; do not extract real secrets, attack third-party services, or disrupt availability.
+The report credits **Hamza Ibrahim Kamal, Kyrillos Nabil Sedqi, Fady Nagy Kadry, Mohamed Ashraf Fathy, Ahmed Hany Sayed, and Mohamed Abdellatef Refay**, and identifies the **Digital Egypt Pioneers Initiative (DEPI)**. Preserve this attribution when adapting report-derived material. This repository is a companion learning artifact, not a replacement for the original report.
+
+## Responsible use
+
+Test only systems you own or have explicit permission to assess. Keep exercises inside the local Juice Shop lab. For credential attacks, data exposure, SSRF, file disclosure, account takeover, and privilege escalation, use synthetic data and minimal validation. Do not extract real secrets, target third-party services, or disrupt availability.
