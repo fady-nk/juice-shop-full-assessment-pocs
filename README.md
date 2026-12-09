@@ -71,3 +71,8 @@ The report credits **Hamza Ibrahim Kamal, Kyrillos Nabil Sedqi, Fady Nagy Kadry,
 ## Responsible use
 
 Test only systems you own or have explicit permission to assess. Keep exercises inside the local Juice Shop lab. For credential attacks, data exposure, SSRF, file disclosure, account takeover, and privilege escalation, use synthetic data and minimal validation. Do not extract real secrets, target third-party services, or disrupt availability.
+
+
+## POC visuals
+
+Each finding record includes a source-referenced visual in `assets/poc-diagrams/`. These are **illustrative portfolio diagrams**, not screenshots extracted from the original PDF and not proof of independent reproduction. The source report's page range and original risk are identified in each visual. Use the original PDF for the underlying historical screenshots and descriptions; add separately captured, redacted lab evidence only after independently reproducing a finding.
